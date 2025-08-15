@@ -1,19 +1,57 @@
-# COMP 206 – Assignment 2
+# COMP 206 – Assignment 3: Mini C Calculator
 
-This repository contains my solution to Assignment 2 of COMP 206 (Winter 2024).  
-The assignment implements a Bash script (`setup.sh`) that can perform three different file-management tasks, developed and tested entirely on the `mimi.cs.mcgill.ca` server using `vim` and only course-taught commands.
-
----
-
-## Q1 – Backup
-Copies all `.txt` files from the current directory’s parent into a `backup` subdirectory and creates a `date.txt` file containing the backup timestamp. Displays absolute paths and confirmation messages.
+This repository contains my implementation of the **minicalc** program in C, along with Bash automation scripts `build` and `test`.  
+The calculator executes operations from command-line arguments, validates input, and handles errors gracefully with specific exit codes.
 
 ---
 
-## Q2 – Archive
-Creates a compressed archive (`archive-YYYY-mm-dd.tgz`) containing all files of a user-specified format from the current directory. The archive name includes the current date, and verbose output shows the files added.
+## Features
+
+### Supported Operations
+1. **Addition**  
+   `./minicalc + N1 N2` → Outputs the sum of two integers.
+
+2. **Greatest Common Divisor (GCD)**  
+   `./minicalc gcd N...` → Outputs the GCD of two or more positive integers.
+
+3. **Square Root**  
+   `./minicalc sqrt A1` → Outputs the square root of a non-negative double.
+
+4. **Anagram Check**  
+   `./minicalc anagram S1 S2` → Outputs `true` if the two lowercase strings are anagrams, else `false`.
 
 ---
 
-## Q3 – Sorted Copy
-Copies only **files** from a source directory into a target directory, numbering them in reverse alphabetical order (`1.filename`, `2.filename`, …). Works with both relative and absolute paths, handles empty directories, and prompts before overwriting an existing target directory.
+## Error Handling & Exit Codes
+- **1** → No operation specified.  
+- **2** → Invalid operation.  
+- **3** → Wrong number of arguments for chosen operation.  
+- **4** → Invalid operand type.  
+- **5** → Negative input for square root.  
+- **6** → Invalid characters in anagram input.  
+- **7** → Non-positive integer in GCD operation.
+
+---
+
+## Development Automation
+- **`build`** → Compiles `minicalc.c` into the `minicalc` executable with required flags.  
+- **`test`** → Runs a complete automated test suite:
+  - Covers all failure scenarios for each operation.
+  - Includes one successful case per operation.
+  - Compares actual output and exit codes against expected results.
+
+---
+
+## Environment & Constraints
+- Developed and tested on `mimi.cs.mcgill.ca` using `vim`.
+- Only course-approved commands and safe C library functions used (`strtol`, `strtod`, `sqrt`).
+- No unsafe functions (e.g., `gets`).
+
+---
+
+## Learning Goals
+- **LG1**: Robust system interaction & input validation in C.  
+- **LG2**: Correct data structures and algorithm design.  
+- **LG3**: Clear, maintainable code organization.  
+- **LG4**: Automated compilation and testing.
+
